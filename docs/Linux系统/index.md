@@ -1,4 +1,5 @@
 # Linux系统
+- [Linux内核开启BBR](./Linux内核开启BBR.md)
 - [Ubuntu 手把手指南：安装 Waydroid、开启 ARM 转译并流畅运行番茄小说](./waydroid-guide.md)
 - [深入解析 Waydroid：核心运行原理、文件架构全景与彻底卸载指南](./waydroid-internals-and-uninstall.md)
 - [Nerd Fonts 详解与全平台（Linux / macOS / Windows / WSL）安装配置指南](./Nerd-Fonts详解与全平台安装配置指南.md)
