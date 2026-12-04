@@ -226,6 +226,7 @@ services:
       --batch-size 2048
       --ubatch-size 1024
       --jinja
+      --chat-template-file /models/template.jinja
       -np 1
       --temp 0.7
       --top-p 0.80
@@ -317,6 +318,21 @@ with urllib.request.urlopen(req) as resp:
     res = json.loads(resp.read().decode("utf-8"))
     print("识别结果：", res["choices"][0]["message"]["content"])
 ```
+
+---
+
+## 常见报错与避坑指南
+
+### Claude / 客户端调用报错：`Jinja Exception: System message must be at the beginning.`
+
+- **现象**：在使用 Claude 客户端、Claude Code、Cline 或类似 Agent 工具调用服务时，频繁报错 `status_code=500, Jinja Exception: System message must be at the beginning.`
+- **根因**：Claude 协议或 Agent 框架经常在对话中途插入带有系统协议、工具定义的中间 `system` / `developer` 消息。而 Qwen 原厂 Jinja 模板非常严格，只要发现 `system` 角色不在列表首位，就会抛出 `raise_exception`。
+- **解决办法**：
+  提取并修复模板中该行的死板抛错逻辑，允许中途系统消息作为普通 ChatML 块安全渲染，并在 `docker-compose.yaml` 中配置自定义模板文件：
+  ```yaml
+  --chat-template-file /models/template.jinja
+  ```
+  这样既完整保留了 `<think>` 思考模式与多模态兼容性，又彻底消除了多轮 Agent 调用中的 500 崩溃。
 
 ---
 
