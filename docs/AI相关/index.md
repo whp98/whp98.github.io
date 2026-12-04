@@ -1,4 +1,5 @@
 # AI相关
+- [Linux 双显卡“算显分离”实战：核显承接桌面 + 独显独占大模型推理（纯净释放 1.5GB 显存，突破超长上下文极限）](./Linux双显卡核显桌面与N卡算显分离实战.md)
 - [RTX 4060 Ti 16GB 越级狂飙：Docker Compose 部署 Qwen4-35B-A3B (MoE+多模态+70K长上下文) 75 t/s 实战全纪录](./4060TI16GB部署Qwen4-35B-A3B-MoE教程.md)
 - [RTX 4060 Ti 16GB 本地极致压榨：Docker Compose 部署 Qwen3.8-27B 多模态与长上下文全纪录](./4060TI16GB部署QWEN-3.8-27B教程.md)
 - [Gemini网页版出了点问题](./Gemini网页版出了点问题.md)
