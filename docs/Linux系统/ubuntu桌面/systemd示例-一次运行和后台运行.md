@@ -60,8 +60,8 @@ After=network.target
 
 [Service]
 Type=simple
-WorkingDirectory=/home/w/MY_PROGRAM/verysync
-ExecStart=/home/w/MY_PROGRAM/verysync/verysync
+WorkingDirectory=/home/user/MY_PROGRAM/verysync
+ExecStart=/home/user/MY_PROGRAM/verysync/verysync
 Restart=on-failure
 User=w
 Group=w

@@ -64,7 +64,7 @@ services:
       - "28899:8080"
     volumes:
       - ./data:/app/backend/data
-      - /home/w/MY_CODE/tts-test/pdf-to-markdown/output4:/data/docs
+      - /home/user/MY_CODE/tts-test/pdf-to-markdown/output4:/data/docs
       - ./nltk_data:/root/nltk_data
     extra_hosts:
       - "host.docker.internal:host-gateway"

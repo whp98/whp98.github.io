@@ -14,7 +14,7 @@
 ### 使用`Ubuntu`和`Oracle Linux`系统测试通过
 ```sh
 #!/bin/bash
-workdir='/mnt/e/WIN_HOME/Desktop/linux-rm-sh'
+workdir='/mnt/d/scripts/linux-rm-sh'
 logfile="$workdir"/rm-dir.log
 skip_keywords=("0331" "0630" "0930" "1231")
 for item in "$workdir"/*; do

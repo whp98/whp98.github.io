@@ -12,7 +12,7 @@ services:
        - 18081:8081
      #定义挂载点         
      volumes:
-       - /home/w/MY_CODE/xinsu_Release/com-xquant-xinsu-web/dist:/usr/share/nginx/html
+       - /home/user/MY_CODE/xinsu_Release/com-xquant-xinsu-web/dist:/usr/share/nginx/html
        #- ./conf/nginx.conf:/etc/nginx/nginx.conf
        - ./conf.d:/etc/nginx/conf.d
        - ./logs:/var/log/nginx

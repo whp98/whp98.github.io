@@ -1,4 +1,6 @@
 # 容器技术
+- [PhotoPrism使用docker-compose部署](./PhotoPrism使用docker-compose部署.md)
+- [docker-compose](./docker-compose/)
 - [一个命令统计docker-compose内存](./一个命令统计docker-compose内存.md)
 - [docker清理没用的垃圾](./docker清理没用的垃圾.md)
 - [镜像输出内容乱码解决](./镜像输出内容乱码解决.md)
@@ -8,8 +10,6 @@
 - [我的世界开服](./我的世界开服/)
 - [管理docker网络地址范围](./管理docker网络.md)
 - [实用镜像](./实用镜像/)
-- [docker-compose](./docker-compose/)
-- [PhotoPrism使用docker-compose部署](./PhotoPrism使用docker-compose部署.md)
 - [Gaussdb使用docker运行](./GaussDB-Docker.md)
 - [Docker-快速上手](./Docker-快速上手/Docker-快速上手.md)
 - [使用阿里云的docker镜像加速器来加速拉取镜像](./使用阿里云的docker镜像加速器来加速拉取镜像/使用阿里云的docker镜像加速器来加速拉取镜像.md)

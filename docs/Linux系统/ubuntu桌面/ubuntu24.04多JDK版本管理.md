@@ -20,8 +20,8 @@ export PATH=${JAVA_HOME}/bin:$PATH
 ```
 ```shell
 # 添加 /usr/local/jdk 的软链接
-update-alternatives --install /usr/local/jdk jdk /home/w/.jdks/corretto-1.8.0_422 1000
-update-alternatives --install /usr/local/jdk jdk /home/w/.jdks/corretto-17.0.12 1001
+update-alternatives --install /usr/local/jdk jdk /home/user/.jdks/corretto-1.8.0_422 1000
+update-alternatives --install /usr/local/jdk jdk /home/user/.jdks/corretto-17.0.12 1001
 ```
 配置
 

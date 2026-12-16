@@ -64,7 +64,7 @@ docker compose 部署
     ports:
       - "58080:58080"
     volumes:
-      - /home/w/DEV_ENV/llama-cpp-docker-compose/models/:/models
+      - /home/user/DEV_ENV/llama-cpp-docker-compose/models/:/models
     environment:
       - LLAMA_API_KEY=${LLAMA_API_KEY}
     command: >

@@ -3,7 +3,7 @@
 ## 创建数据文件夹
 
 ```sql
-create directory DPDATA1 as 'E:\WIN_HOME\Desktop\DMP';
+create directory DPDATA1 as 'D:\dmp';
 ```
 
 ## 创建表空间

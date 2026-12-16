@@ -27,7 +27,7 @@ WARN - Emulator: Pixel 6a - Emulator terminated with exit code 139
 ### 1. 直接崩溃点还原
 
 - **崩溃线程**：在 `dlopen` 加载 `libGLX_mesa.so.0` 与 `libgallium-25.2.8-0ubuntu0.24.04.4.so` 后首次执行 `operator new` 的线程。
-- **崩溃指令 (`RIP`)**：`/home/w/Android/Sdk/emulator/lib64/libtcmalloc_minimal.so.4 + 0x3986b`（`__libc_realloc` / `tc_realloc` 函数入口压栈指令 `mov %rdi, -0x4d0(%rbp)`）。
+- **崩溃指令 (`RIP`)**：`/home/user/Android/Sdk/emulator/lib64/libtcmalloc_minimal.so.4 + 0x3986b`（`__libc_realloc` / `tc_realloc` 函数入口压栈指令 `mov %rdi, -0x4d0(%rbp)`）。
 - **崩溃地址 (`exc_addr`)**：`0xda3007ffe90`，越过该线程 2MB 栈空间下界 `0xda300800000`，触发栈保护页缺页异常（`SIGSEGV`）。
 - **死循环调用链**（每次递归消耗 `0x700` = 1792 字节栈空间，重复上千次直至栈耗尽）：
 
@@ -56,7 +56,7 @@ $$\text{初始 TLS 模块数} + \text{DTV\_SURPLUS (默认固定为 14)}$$
 
 ### 3. 触发条件二：Android Emulator 自带 `libtcmalloc_minimal.so.4` 的 TLS 模型编译缺陷
 
-反汇编 `/home/w/Android/Sdk/emulator/lib64/libtcmalloc_minimal.so.4` 的 `tcmalloc::ThreadCache::CreateCacheIfNecessary()` 可见：
+反汇编 `/home/user/Android/Sdk/emulator/lib64/libtcmalloc_minimal.so.4` 的 `tcmalloc::ThreadCache::CreateCacheIfNecessary()` 可见：
 
 ```asm
 2ebf7: 48 8d 3d 7a 81 21 00  lea    0x21817a(%rip),%rdi        # 246d78 (R_X86_64_DTPMOD64)
@@ -82,10 +82,10 @@ $$\text{初始 TLS 模块数} + \text{DTV\_SURPLUS (默认固定为 14)}$$
 
 **操作步骤**：
 
-将 `/home/w/Android/Sdk/emulator/emulator` 包装为带环境变量启动的脚本：
+将 `/home/user/Android/Sdk/emulator/emulator` 包装为带环境变量启动的脚本：
 
 ```bash
-cd /home/w/Android/Sdk/emulator
+cd /home/user/Android/Sdk/emulator
 mv emulator emulator.real
 
 cat << 'EOF' > emulator
@@ -106,7 +106,7 @@ chmod +x emulator
 
 ### 方案二：原地修复 `libtcmalloc_minimal.so.4` 的 `__tls_get_addr` 递归缺陷（根治）
 
-由于 `/home/w/Android/Sdk/emulator/lib64/libtcmalloc_minimal.so.4` 带有 `STATIC_TLS` 标志，且其 GOT 表 `0x246e80` 处已经由动态链接器重定位了 `.tbss` 段首地址相对于 `%fs:0` 的静态偏移（`R_X86_64_TPOFF64`），而整个库中仅有 `CreateCacheIfNecessary()` 内的 4 处指令调用了 `0x151c0 <__tls_get_addr@plt>`。
+由于 `/home/user/Android/Sdk/emulator/lib64/libtcmalloc_minimal.so.4` 带有 `STATIC_TLS` 标志，且其 GOT 表 `0x246e80` 处已经由动态链接器重定位了 `.tbss` 段首地址相对于 `%fs:0` 的静态偏移（`R_X86_64_TPOFF64`），而整个库中仅有 `CreateCacheIfNecessary()` 内的 4 处指令调用了 `0x151c0 <__tls_get_addr@plt>`。
 
 因此，可以直接将 PLT 桩函数 `0x151c0`（16 字节）替换为直接读取 `%fs:0 + *(int64_t*)0x246e80` 并返回（共 14 字节指令），彻底消除对 `glibc` `__tls_get_addr` 的调用：
 
@@ -122,11 +122,11 @@ chmod +x emulator
 **一键备份并修复脚本**：
 
 ```bash
-cp /home/w/Android/Sdk/emulator/lib64/libtcmalloc_minimal.so.4 \
-   /home/w/Android/Sdk/emulator/lib64/libtcmalloc_minimal.so.4.bak
+cp /home/user/Android/Sdk/emulator/lib64/libtcmalloc_minimal.so.4 \
+   /home/user/Android/Sdk/emulator/lib64/libtcmalloc_minimal.so.4.bak
 
 python3 -c '
-path = "/home/w/Android/Sdk/emulator/lib64/libtcmalloc_minimal.so.4"
+path = "/home/user/Android/Sdk/emulator/lib64/libtcmalloc_minimal.so.4"
 with open(path, "rb") as f:
     data = bytearray(f.read())
 

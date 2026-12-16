@@ -13,8 +13,8 @@ sudo apt install fonts-jetbrains-mono
 ## 配置输入法使用ibus
 
 ```bash
-mkdir -p /home/w/.config/environment.d/
-code /home/w/.config/environment.d/glfw.conf
+mkdir -p /home/user/.config/environment.d/
+code /home/user/.config/environment.d/glfw.conf
 ```
 
 输入

@@ -2,7 +2,7 @@
 
 ## 步骤
 1. 下载instantclient_23_26 https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html
-2. 解压并配置 `export LD_LIBRARY_PATH=/home/w/DEV_ENV/instantclient_23_26:$LD_LIBRARY_PATH`
+2. 解压并配置 `export LD_LIBRARY_PATH=/home/user/DEV_ENV/instantclient_23_26:$LD_LIBRARY_PATH`
 3. 安装依赖
 ubuntu老版本
 ```bash

@@ -91,7 +91,7 @@ services:
     ## Storage Folders: use "/" not "\" as separator, "~" is a shortcut for C:/user/{username}, "." for the current directory
     volumes:
       # "C:/user/username/folder:/photoprism/folder"       # example
-      - "E:/WIN_HOME/Pictures:/photoprism/originals"                 # original media files (photos and videos)
+      - "D:/Pictures:/photoprism/originals"                 # original media files (photos and videos)
       # - "D:/example/family:/photoprism/originals/family" # *additional* media folders can be mounted like this
       # - "E:/:/photoprism/import"                         # *optional* base folder from which files can be imported to originals
       - "./storage:/photoprism/storage"                    # *writable* storage folder for cache, database, and sidecar files (never remove)

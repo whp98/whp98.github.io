@@ -17,10 +17,10 @@ If unexpected, update PATH so `openclaw` points to the version you want, or rein
 │    is 2026.6.8; skipping discovery                                        │
 │                                                                           │
 ├───────────────────────────────────────────────────────────────────────────╯
-Targeting managed gateway service package root: /home/w/.nvm/versions/node/v22.22.3/lib/node_modules/openclaw
-Shell OpenClaw root differs from the managed gateway service root: /home/w/.local/share/fnm/node-versions/v22.22.3/installation/lib/node_modules/openclaw
+Targeting managed gateway service package root: /home/user/.nvm/versions/node/v22.22.3/lib/node_modules/openclaw
+Shell OpenClaw root differs from the managed gateway service root: /home/user/.local/share/fnm/node-versions/v22.22.3/installation/lib/node_modules/openclaw
 After the update, make sure `openclaw` on PATH resolves to the managed service root or reinstall the gateway service from the shell install you want to use.
-Managed gateway service Node: /home/w/.nvm/versions/node/v22.22.3/bin/node
+Managed gateway service Node: /home/user/.nvm/versions/node/v22.22.3/bin/node
 Updating OpenClaw...
 
 Stopping managed gateway service before package update...
@@ -57,8 +57,8 @@ flowchart TD
 | :--- | :--- | :--- |
 | **当前终端使用的 CLI** | `/run/user/1000/fnm_multishells/.../bin/openclaw` | **`2026.6.8`** (由 `fnm` 提供) |
 | **持久化配置文件** | `~/.openclaw/openclaw.json` | **`2026.6.11`** 写入的结构格式 |
-| **后台 Gateway 服务程序** | `/home/w/.nvm/versions/node/v22.22.3/lib/node_modules/openclaw` | **`2026.6.11`** (由 `nvm` 托管) |
-| **Gateway 运行的 Node** | `/home/w/.nvm/versions/node/v22.22.3/bin/node` | Node v22.22.3 (来自 `nvm`) |
+| **后台 Gateway 服务程序** | `/home/user/.nvm/versions/node/v22.22.3/lib/node_modules/openclaw` | **`2026.6.11`** (由 `nvm` 托管) |
+| **Gateway 运行的 Node** | `/home/user/.nvm/versions/node/v22.22.3/bin/node` | Node v22.22.3 (来自 `nvm`) |
 
 **结论**：系统处于 **`fnm` 与 `nvm` 双管理器并存且割裂** 的状态。前台终端通过 `fnm` 执行旧版命令，而后台守护进程由 `nvm` 部署并运行高版本服务。
 
@@ -70,7 +70,7 @@ flowchart TD
 which -a openclaw
 # 输出：
 # /run/user/1000/fnm_multishells/124191_1796383428342/bin/openclaw
-# /home/w/.nvm/versions/node/v22.22.3/bin/openclaw
+# /home/user/.nvm/versions/node/v22.22.3/bin/openclaw
 ```
 
 在用户的终端初始化脚本中：
@@ -109,7 +109,7 @@ npm error [openclaw] detected Node 22.22.3
 ```text
 Gateway install blocked: Error: SERVICE_DEFINITION_UNKNOWN: [unsafe-permissions] 
 The service directory (~/.config/systemd/user) or its nearest existing ancestor 
-"/home/w/.config/systemd/user" is group/world-writable.
+"/home/user/.config/systemd/user" is group/world-writable.
 ```
 - OpenClaw 安全机制要求用户级 systemd 目录不得开放给 group/other 写权限，防止同组多租户或其它未受限应用篡改 `.service` 执行载荷进行权限提升；
 - 解决方式：`chmod go-w ~/.config/systemd ~/.config/systemd/user`。
@@ -176,14 +176,14 @@ openclaw --version
      ```bash
      # 删除旧的 multishell 与 nvm 静态路径
      # export PATH="/run/user/1000/fnm_multishells/.../bin:$PATH"
-     # export PATH="/home/w/.nvm/versions/node/.../bin:$PATH"
+     # export PATH="/home/user/.nvm/versions/node/.../bin:$PATH"
      ```
    - 移除 `export NVM_DIR="$HOME/.nvm"` 及其加载脚本；
    - 移除早期的 `cdnvm` 自动切版本 Shell 函数及 `alias cd='cdnvm'`；
    - 替换为 fnm 标准的 bash 动态加载：
      ```bash
      # ---- FNM (Node 版本管理) ----
-     FNM_PATH="/home/w/.local/share/fnm"
+     FNM_PATH="/home/user/.local/share/fnm"
      if [ -d "$FNM_PATH" ]; then
        export PATH="$FNM_PATH:$PATH"
        eval "$(fnm env --use-on-cd --shell bash)"
@@ -196,7 +196,7 @@ openclaw --version
    - 保留规范的 fnm 配置：
      ```zsh
      # ---- FNM (Node 版本管理) ----
-     FNM_PATH="/home/w/.local/share/fnm"
+     FNM_PATH="/home/user/.local/share/fnm"
      if [ -d "$FNM_PATH" ]; then
        export PATH="$FNM_PATH:$PATH"
        eval "$(fnm env --use-on-cd --shell zsh)"
