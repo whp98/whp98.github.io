@@ -1,4 +1,5 @@
 # AI相关
+- [RTX 4060 Ti 16GB 批量视频转写实战：85 GB 课程视频 → 文本知识库（FunASR vs faster-whisper 选型 + 显存共存调优全纪录）](./RTX4060Ti批量视频ASR转写实战.md)
 - [Docker中跑Ollama](./Docker中跑Ollama.md)
 - [AI本地部署测试](./AI本地部署测试.md)
 - [RTX 4060 Ti 16GB 本地推理新玩法：Basalt-Ada 部署 Qwen4-35B-A3B 全纪录（GGUF 本地转换 + DFlash 2 投机解码 + 磁盘选位调优）](./Basalt-Ada部署Qwen4-35B-A3B实战.md)
