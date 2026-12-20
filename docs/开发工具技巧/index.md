@@ -1,4 +1,5 @@
 # 开发工具技巧
+- [SearXNG MCP 修复实录：从连接失败到引擎熔断的三层排查](./SearXNG-MCP修复实录：从连接失败到引擎熔断的三层排查.md)
 - [找回 IDEA 保存的数据库密码](./找回IDEA保存的数据库密码.md)
 - [OpenClaw 更新失败深度排查：多 Node 管理器割裂分析与从 nvm 彻底迁移 fnm 实战方法论](./OpenClaw更新踩坑实录：多Node管理器割裂分析与彻底迁移fnm方法论.md)
 - [VSCODE多encoding环境设置](./VSCODE多encoding环境设置.md)
