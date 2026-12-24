@@ -75,6 +75,31 @@ environment:
 
 临时拉起的旧 nacos 容器启动即崩，报 `Could not resolve placeholder 'NACOS_AUTH_IDENTITY_KEY'`。nacos 2.2.x 镜像必须显式提供 `NACOS_AUTH_IDENTITY_KEY`、`NACOS_AUTH_IDENTITY_VALUE`、`NACOS_AUTH_TOKEN` 三个环境变量，compose 文件里原有配置不能省。
 
+### 坑6：迁移后所有配置的格式都变成了 text
+
+迁移完成打开控制台一看，全部 99 条配置的"配置格式"都变成了 text，编辑时没有 yaml 高亮，得一条条改回 yaml。
+
+翻了 r-nacos 源码才搞清楚，这是 `openapi-to-data` 的缺陷：
+
+- 它构造配置记录时只传了 content，`ConfigValue` 的 `config_type` 字段直接是 `None`；
+- 而它依赖的 r-nacos 客户端 `ConfigInfoDto`（对应 Java nacos 的列表 API 返回）本来就没有 type 字段，想采也采不到；
+- 于是中间文件里所有配置的格式都是空，导入后控制台只能按默认 text 显示。
+
+讽刺的是，r-nacos 自己的控制台 zip 导入接口是有补救逻辑的——type 为空时按 dataId 后缀自动推断（`.yml` → yaml）。但 `openapi-to-data` 这条路径没有这个逻辑。
+
+**修复办法**：不用重新走迁移流程，用 r-nacos 自己的控制台上传接口把配置重新导一遍即可，这个接口会按后缀自动检测格式：
+
+```shell
+# zip 内路径必须是 group/dataId 两级结构，tenant 通过 header 传
+curl -X POST 'http://127.0.0.1:8848/rnacos/api/console/config/import' \
+  -H 'tenant: docker_whp' \
+  -F 'file=@docker_whp.zip'
+```
+
+重新导入后全部配置恢复 yaml 格式，内容 MD5 不变。注意验证格式时别看 v1 查询接口的 Content-Type——r-nacos 里 yaml 的 media type 就是 `text/plain`（和 text 一样），要用 v2 的 `/rnacos/api/console/v2/config/info` 看 `configType` 字段才准。
+
+这个问题对客户端无影响（内容、MD5、监听通知都是对的），只是控制台编辑体验问题，但迁移后一条条手改格式也挺烦人的，建议提 issue 或在 `openapi_to_data.rs` 里补一行后缀检测。
+
 ## 四、最终效果
 
 | 项目 | Java 版 nacos 2.2.1 | r-nacos 0.8.9 |
@@ -89,4 +114,4 @@ environment:
 
 ## 五、总结
 
-如果 nacos 只是开发测试环境的配置/注册中心，r-nacos 是很值得的替换：资源占用低一个数量级，协议兼容做得扎实。迁移本身不复杂，官方的 `openapi-to-data` + `transfer/import` 工具链能覆盖配置、命名空间、用户的完整迁移，但要注意 tenant 保留、无鉴权控制台开关这两个关键点，别学我一开始用 v1 接口硬怼。
+如果 nacos 只是开发测试环境的配置/注册中心，r-nacos 是很值得的替换：资源占用低一个数量级，协议兼容做得扎实。迁移本身不复杂，官方的 `openapi-to-data` + `transfer/import` 工具链能覆盖配置、命名空间、用户的完整迁移，但要注意 tenant 保留、无鉴权控制台开关、配置格式丢失这三个关键点，别学我一开始用 v1 接口硬怼。
