@@ -1,4 +1,5 @@
 # 容器技术
+- [immich升级踩坑记录](./immich升级踩坑记录.md)
 - [PhotoPrism使用docker-compose部署](./PhotoPrism使用docker-compose部署.md)
 - [docker-compose](./docker-compose/)
 - [一个命令统计docker-compose内存](./一个命令统计docker-compose内存.md)
