@@ -1,4 +1,6 @@
 # Linux系统
+- [Wayland 下轮询 wl-paste 导致输入抖动的排查与避坑](./Wayland下轮询wl-paste导致输入抖动的排查与避坑.md)
+- [flatpak QQ 在 Wayland 下剪贴板失效的排查与根因分析](./flatpak-QQ-Wayland剪贴板失效排查分析.md)
 - [记一次 NTFS 转 ext4 大迁移的实战与踩坑](./记一次NTFS转ext4大迁移的实战与踩坑.md)
 - [linux系统自动删除垃圾文件](./linux系统自动删除垃圾文件.md)
 - [ubuntu桌面](./ubuntu桌面/)
