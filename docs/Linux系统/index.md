@@ -1,4 +1,7 @@
 # Linux系统
+- [Vector + OpenObserve 自建主机监控实战：从踩坑到交付](./Vector加OpenObserve自建主机监控实战.md)
+- [OpenObserve 改密码踩坑记：环境变量不管用，特殊字符还坑了 systemd](./OpenObserve修改密码踩坑记.md)
+- [Linux 大内存机器的 swap 与 zram 配置实践](./Linux大内存swap与zram配置.md)
 - [Wayland 下轮询 wl-paste 导致输入抖动的排查与避坑](./Wayland下轮询wl-paste导致输入抖动的排查与避坑.md)
 - [flatpak QQ 在 Wayland 下剪贴板失效的排查与根因分析](./flatpak-QQ-Wayland剪贴板失效排查分析.md)
 - [记一次 NTFS 转 ext4 大迁移的实战与踩坑](./记一次NTFS转ext4大迁移的实战与踩坑.md)
