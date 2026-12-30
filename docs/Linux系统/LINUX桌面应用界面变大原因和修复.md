@@ -2,7 +2,7 @@
 
 ## 现象
 
-在 Linux(KDE + X11)上,用 Rust 写的 GUI 应用(基于 GPUI 的 Pure Clash,以及一个 Rust + Slint 应用)启动后界面整体放大,窗口尺寸没变,内容被截断、卡片文字重叠。
+在 Linux(KDE + X11)上,用 Rust 写的 GUI 应用(基于 GPUI 的代理客户端,以及一个 Rust + Slint 应用)启动后界面整体放大,窗口尺寸没变,内容被截断、卡片文字重叠。
 
 环境:
 
@@ -35,7 +35,7 @@
 ### 3. 用框架的环境变量验证
 
 ```bash
-GPUI_X11_SCALE_FACTOR=1 pure-clash
+GPUI_X11_SCALE_FACTOR=1 your-proxy-app
 ```
 
 界面立刻恢复正常。这一步确认了:**应用读到的缩放因子不是 1,但系统设置里并没有这个值。**
@@ -86,7 +86,7 @@ echo 'xrdb -merge ~/.Xresources' > ~/.config/plasma-workspace/env/xresources.sh
 ### 方案 B:给单个应用设环境变量(已验证对 GPUI 有效)
 
 ```bash
-GPUI_X11_SCALE_FACTOR=1 pure-clash
+GPUI_X11_SCALE_FACTOR=1 your-proxy-app
 SLINT_SCALE_FACTOR=1 your-app
 WINIT_X11_SCALE_FACTOR=1 your-app
 ```
@@ -96,14 +96,14 @@ WINIT_X11_SCALE_FACTOR=1 your-app
 **shell 别名**(只对命令行启动有效):
 
 ```bash
-echo "alias pure-clash='GPUI_X11_SCALE_FACTOR=1 pure-clash'" >> ~/.zshrc
+echo "alias your-proxy-app='GPUI_X11_SCALE_FACTOR=1 your-proxy-app'" >> ~/.zshrc
 source ~/.zshrc
 ```
 
 **修改 `.desktop` 文件**(从应用菜单启动时生效):先复制到用户目录,避免软件更新时被覆盖,再把 `Exec=` 改成:
 
 ```
-Exec=env GPUI_X11_SCALE_FACTOR=1 pure-clash
+Exec=env GPUI_X11_SCALE_FACTOR=1 your-proxy-app
 ```
 
 **全局环境变量**(所有 GPUI 应用都生效,包括 Zed,要留意影响范围),写入 `~/.config/plasma-workspace/env/gpui.sh`:

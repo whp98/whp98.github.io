@@ -14,7 +14,7 @@
 ```
 root: F:\xxxxx\nvm
 arch: 64
-proxy: http://127.0.0.1:20003
+proxy: http://127.0.0.1:7890
 originalpath: .
 originalversion: 
 node_mirror: https://npm.taobao.org/mirrors/node/
@@ -44,8 +44,8 @@ nvm list
 ```
 设置npm代理
 ```powershell
-npm config set proxy=http://127.0.0.1:20003
-npm config set https-proxy http://127.0.0.1:20003
+npm config set proxy=http://127.0.0.1:7890
+npm config set https-proxy http://127.0.0.1:7890
 npm config set registry=http://registry.npmjs.org
 ```
 

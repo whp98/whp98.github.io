@@ -42,8 +42,8 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
-      # - https_proxy=http://host.docker.internal:20003
-      # - http_proxy=http://host.docker.internal:20003
+      # - https_proxy=http://host.docker.internal:7890
+      # - http_proxy=http://host.docker.internal:7890
       # - no_proxy=localhost,127.0.0.1,host.docker.internal,open-webui
       - OLLAMA_HOST=0.0.0.0
       - OLLAMA_MODELS=/ollama_models

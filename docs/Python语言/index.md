@@ -1,8 +1,8 @@
 # Python语言
+- [pip使用](./pip使用.md)
+- [anaconda使用](./anaconda使用.md)
 - [ubuntu24.04-python连接oracle配置](./ubuntu24.04-python连接oracle配置.md)
 - [python输出没有缓存](./python输出没有缓存.md)
-- [anaconda使用](./anaconda使用.md)
-- [pip使用](./pip使用.md)
 - [使用mark-pdf转markdown](./使用mark-pdf转markdown.md)
 - [python分割pdf](./python分割pdf.md)
 - [python使用fast-whisper实现字幕识保存](./python使用fast-whisper实现字幕识别.md)

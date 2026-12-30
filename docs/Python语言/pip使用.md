@@ -24,7 +24,7 @@ pip config set global.proxy 'http://username:password@proxy_address:proxy_port'
 例如：
 
 ```bash
-pip config set global.proxy 'http://127.0.0.1:20003'
+pip config set global.proxy 'http://127.0.0.1:7890'
 ```
 
 ### 取消代理

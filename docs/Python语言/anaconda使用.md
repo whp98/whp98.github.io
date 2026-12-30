@@ -8,13 +8,13 @@ conda config --show proxy_servers
 ```
 ```text
 proxy_servers:
-  http: http://127.0.0.1:20003
-  https: http://127.0.0.1:20003
+  http: http://127.0.0.1:7890
+  https: http://127.0.0.1:7890
 ```
 设置代理
 ```bash
-conda config --set proxy_servers.http http://127.0.0.1:20003
-conda config --set proxy_servers.https http://127.0.0.1:20003
+conda config --set proxy_servers.http http://127.0.0.1:7890
+conda config --set proxy_servers.https http://127.0.0.1:7890
 ```
 取消代理
 

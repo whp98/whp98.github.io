@@ -83,7 +83,7 @@ Waydroid 系统以独立的 Android 镜像形式挂载运行。推荐选择 **VA
 sudo waydroid init -s VANILLA
 
 # 若有本地代理，可显式指定环境变量：
-sudo http_proxy=http://127.0.0.1:20003 https_proxy=http://127.0.0.1:20003 waydroid init -s VANILLA
+sudo http_proxy=http://127.0.0.1:7890 https_proxy=http://127.0.0.1:7890 waydroid init -s VANILLA
 ```
 
 初始化会将 `system.img` 和 `vendor.img` 下载并部署于 `/var/lib/waydroid/images/`。

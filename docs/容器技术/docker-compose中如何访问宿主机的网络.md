@@ -9,8 +9,8 @@ services:
       - "host.docker.internal:host-gateway"
     environment:
       - no_proxy=localhost,127.0.0.1,host.docker.internal
-      - https_proxy=http://host.docker.internal:20003
-      - http_proxy=http://host.docker.internal:20003
+      - https_proxy=http://host.docker.internal:7890
+      - http_proxy=http://host.docker.internal:7890
 ```
 `host-gateway`是docker默认提供的一个网关，通过这个网关，可以访问宿主机的网卡。
 `host.docker.internal`是docker-desktop默认提供的一个域名，通过这个域名，可以访问宿主机的端口。

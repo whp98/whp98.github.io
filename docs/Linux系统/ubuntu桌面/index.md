@@ -1,4 +1,5 @@
 # ubuntu桌面
+- [snap商店代理](./snap商店代理.md)
 - [ubuntu24.04多JDK版本管理](./ubuntu24.04多JDK版本管理.md)
 - [ubuntu桌面svn命令idea报错](./ubuntu桌面svn命令idea报错.md)
 - [systemd示例-一次运行和后台运行](./systemd示例-一次运行和后台运行.md)
@@ -19,7 +20,6 @@
 - [ubuntu24.04安装easyconnect之后导致尼扣瑞无法连接](./ubuntu24.04安装easyconnect之后导致尼口瑞无法连接.md)
 - [解决ubuntu24.04的网易邮件大师的状态栏图标变成黑色](./解决ubuntu24.04的网易邮件大师的状态栏图标变成黑色.md)
 - [ubuntu24安装easyconnect](./ubuntu24安装easyconnect.md)
-- [snap商店代理](./snap商店代理.md)
 - [ubuntu24-状态栏显示网速](./ubuntu24-状态栏显示网速.md)
 - [解决ubuntu24-docker-desktop-不能启动](./解决docker-desktop-不能启动.md)
 - [阻止ubuntu锁定屏幕的时候关闭屏幕 dpms](./阻止ubuntu锁定屏幕的时候关闭屏幕.md)

@@ -9,10 +9,10 @@ Claude Code (MCP stdio)
     └── mcp-searxng (uv tool 安装, httpx 客户端)
             └── http://127.0.0.1:37891 (Docker: searxng/searxng:latest)
                     ├── redis (熔断/限流状态)
-                    └── mihomo 代理容器 (出口)
+                    └── 代理容器 (出口)
 ```
 
-Docker Compose 部署在本地数据盘的 `DOCKER_DEPLOY/searxng-docker-compose/` 目录下，三个容器（searxng、redis、mihomo 代理）常驻运行。
+Docker Compose 部署在本地数据盘的 `DOCKER_DEPLOY/searxng-docker-compose/` 目录下，三个容器（searxng、redis、代理）常驻运行。
 
 但在 Claude Code 里调用 `mcp__searxng__search` 时，始终返回错误，搜索功能完全不可用。
 
@@ -105,7 +105,7 @@ if not data.results:
 
 ### 3.3 连接失败的偶发性
 
-最初的 `All connection attempts failed` 是偶发的（httpx 走系统代理 `127.0.0.1:20003`，代理短暂不可达时报错），重试即恢复，不需要改代码。
+最初的 `All connection attempts failed` 是偶发的（httpx 走系统代理 `127.0.0.1:7890`，代理短暂不可达时报错），重试即恢复，不需要改代码。
 
 > 提示：直接改 uv tool 安装的 site-packages 是权宜之计，`uv tool upgrade mcp-searxng` 会覆盖掉，升级后需重新打补丁。
 
@@ -120,7 +120,7 @@ MCP 层修通后，搜索能返回了，但结果永远是 0 条，`unresponsive
 
 ### 4.1 排查过程
 
-1. **容器直连搜索引擎**：在容器内直接请求 google/bing/duckduckgo，全部 200，说明 mihomo 代理出口没问题；
+1. **容器直连搜索引擎**：在容器内直接请求 google/bing/duckduckgo，全部 200，说明代理出口没问题；
 2. **查引擎启用状态**：用容器内 venv 加载 settings，发现 123 个"启用"引擎里，**主流网页引擎 google、bing、brave、qwant 全部是 disabled**，真正干活的只剩 duckduckgo、sepiasearch 等少数；
 3. **duckduckgo 熔断**：duckduckgo 对 POST 请求返回 403（反爬），触发 SearXNG 的熔断机制（suspended 180 秒），期间搜索直接 0.0s 返回空。
 

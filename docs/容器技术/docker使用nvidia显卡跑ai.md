@@ -89,8 +89,8 @@ services:
       - "host.docker.internal:host-gateway"
     environment:
       - no_proxy=localhost,127.0.0.1,host.docker.internal
-      - https_proxy=http://host.docker.internal:20003
-      - http_proxy=http://host.docker.internal:20003
+      - https_proxy=http://host.docker.internal:7890
+      - http_proxy=http://host.docker.internal:7890
     runtime: nvidia
     deploy:
       resources:
